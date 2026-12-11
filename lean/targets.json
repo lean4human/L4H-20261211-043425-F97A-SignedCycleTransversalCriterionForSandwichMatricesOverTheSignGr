@@ -24,6 +24,30 @@
           "value": "对奇指标的秩 2、秩 3 Brauer 因子,偶指标引理(c3)不适用。该判据把指标集上的带符号圈结构转化为截面。\n\n该条件迫使该置换无不动点,因为不动点处的权会等于一,而不等于负一。然后利用夹心矩阵中从每个指标到其在该置换下的像的非零元与规定的符号乘积,逐个圈写出截面。证明是初等的。"
         }
       },
+      "review": {
+        "boundary_cases": "Fixed points of $\\rho$ violate the condition ($w_d=p_{d,d}=1\\ne-1$), so $\\rho$ is necessarily fixed-point free; cycles of every length $\\ge2$ allowed.",
+        "correspondence": {
+          "conclusion": "$P$ has a transversal over $\\{+1,-1\\}$.",
+          "correspondence": "Entries in {0, ±1} are encoded as `Option ℤˣ` with diagonal `some 1`, and `P d (ρ d) = some (w d)` encodes p_{d,ρd} = w_d ≠ 0. For every d, the cycle condition takes the product over the ρ-cycle of d (`SameCycle d ·`), and this cycle includes d itself even when ρ fixes d. So the condition ∏ w = (-1)^{|C|} is imposed on every cycle, singleton cycles included, exactly as in the source. Fixed points are therefore excluded in both versions. The conclusion is a transversal over {±1}.",
+          "definitions": "Sandwich matrix and transversal as in c3, with group $\\{+1,-1\\}$. Cycle of $\\rho$: an orbit $C$ of the permutation $\\rho$ of $I$.",
+          "hypotheses": "Entries in $\\{0,\\pm1\\}$, diagonal 1, $p_{d,\\rho d}=w_d\\ne0$, cycle sign condition.",
+          "reviewer": "site-review-tsKg_HBPYuj_6zAgUpxbKycqxAEDyCSi1Dcn0s2D75o",
+          "scope": "Original curated target direct-42e8988fde7edadce890baa4 / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+          "source_statement": "Let $I$ be a nonempty finite set and $P:I\\times I\\to\\{0,+1,-1\\}$ a sandwich matrix with $p_{d,d}=1$ for all $d$, over the group $\\{\\pm1\\}$ (transversals defined as in c3). Suppose $\\rho$ is a permutation of $I$ and $w:I\\to\\{\\pm1\\}$ satisfies $p_{d,\\rho d}=w_d\\ne0$ for all $d$. If on every cycle $C$ of $\\rho$ one has $\\prod_{d\\in C}w_d=(-1)^{|C|}$, then $P$ has a transversal over $\\{+1,-1\\}$."
+        },
+        "dependencies": "Elementary; Dong, Lemma 4.4.",
+        "domains": "$I$ nonempty finite; $P:I\\times I\\to\\{0,+1,-1\\}$; $\\rho$ a permutation of $I$; $w:I\\to\\{\\pm1\\}$.",
+        "evidence": {
+          "audit_sha256": "69cf651a691b30acfd20304ef36a8fda916386b8d04d47a463f837bbedc8e418",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0d98a4c05d0e80bd2bc7db54dad12ad9ac49201fa993ec65473d339794cf4ea7"
+        },
+        "nonvacuity": "Lemma (signed half-diagram cycles, c8) provides $\\rho$ with 2-cycles of sign product $+1$ and one 3-cycle of sign product $-1$, satisfying the condition (note §4).",
+        "preparer": "site-publication-62af29791a77b8a58a0caf0308d27a432f0cdbbc",
+        "reviewer": "site-review-tsKg_HBPYuj_6zAgUpxbKycqxAEDyCSi1Dcn0s2D75o",
+        "source_sha256": "e97972bff53cacd821b33d46138c5b6138cbe0d29daec6cc2deb626ba80bcac7",
+        "target_digest": "2bbf7abd899c6a209588ff0bf3c3dd5732b08a34df131714652b067afb476739"
+      },
       "source": {
         "authors": [
           "Haobo Ma",
@@ -35,7 +59,7 @@
         "revision": "62af29791a77b8a58a0caf0308d27a432f0cdbbc",
         "sha256": "e97972bff53cacd821b33d46138c5b6138cbe0d29daec6cc2deb626ba80bcac7"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2bbf7abd899c6a209588ff0bf3c3dd5732b08a34df131714652b067afb476739"
     }
   }
