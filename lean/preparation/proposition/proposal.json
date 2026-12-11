@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $I$ be a nonempty finite set and $P:I\\times I\\to\\{0,+1,-1\\}$ a sandwich matrix with $p_{d,d}=1$ for all $d$, over the group $\\{\\pm1\\}$ (transversals defined as in c3). Suppose $\\rho$ is a permutation of $I$ and $w:I\\to\\{\\pm1\\}$ satisfies $p_{d,\\rho d}=w_d\\ne0$ for all $d$. If on every cycle $C$ of $\\rho$ one has $\\prod_{d\\in C}w_d=(-1)^{|C|}$, then $P$ has a transversal over $\\{+1,-1\\}$.",
+      "id": "curated-target",
+      "lean_fragment": "import Mathlib\n\n/-- Transversal of a square sandwich matrix `P : I → I → G ∪ {0}` (`none` = `0`), note §2:\nbijections `α` (multiplier) and `θ` (product) of the nonzero triples `I × G × I` with\n`θ(i,g,d) = (i, g · p_{d,j} · h, e)` where `α(i,g,d) = (j,h,e)` and `p_{d,j} ≠ 0`. -/\ndef SandwichTransversal {I G : Type} [Mul G] (P : I → I → Option G) : Prop :=\n  ∃ α θ : (I × G × I) ≃ (I × G × I), ∀ x : I × G × I,\n    ∃ p : G, P x.2.2 (α x).1 = some p ∧ θ x = (x.1, x.2.1 * p * (α x).2.1, (α x).2.2)\n\nopen Classical in\n/-- Lemma (signed-cycle transversal; Dong, Lemma 4.4), note §2: `P` has entries in\n`{0, +1, -1}` (here `Option ℤˣ`), diagonal `1`; `ρ` permutes `I` with `p_{d,ρ d} = w_d ≠ 0`;\nif on every cycle `C` of `ρ`, `∏_{d ∈ C} w_d = (-1)^{|C|}`, then `P` has a transversal\nover `{+1,-1}`. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (I : Type) [Fintype I] [Nonempty I] (P : I → I → Option ℤˣ),\n    (∀ d, P d d = some 1) →\n    ∀ (ρ : Equiv.Perm I) (w : I → ℤˣ), (∀ d, P d (ρ d) = some (w d)) →\n      (∀ d : I, ∏ e ∈ Finset.univ.filter (fun e => ρ.SameCycle d e), w e =\n          (-1 : ℤˣ) ^ (Finset.univ.filter (fun e => ρ.SameCycle d e)).card) →\n      SandwichTransversal P\n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-62af29791a77b8a58a0caf0308d27a432f0cdbbc",
+  "reading": {
+    "en": {
+      "contribution": "The condition forces the permutation to be fixed-point free, since a fixed point would give a weight equal to one, which differs from minus one. One then writes down a transversal cycle by cycle, using the nonzero entries of the sandwich matrix from each index to its image under the permutation and the prescribed sign product. The proof is elementary.",
+      "credit": "This is Lemma 4.4 of Dong, reproved by Ma and Zhang in the note.",
+      "motivation": "For the odd-index rank-2 and rank-3 Brauer factors the even-index lemma (c3) does not apply. This criterion converts a signed cycle structure on the index set into a transversal.",
+      "statement": "Let $I$ be a nonempty finite set and $P:I\\times I\\to\\{0,+1,-1\\}$ a sandwich matrix with $p_{d,d}=1$ for all $d$, over the group $\\{\\pm1\\}$ (transversals defined as in c3). Suppose $\\rho$ is a permutation of $I$ and $w:I\\to\\{\\pm1\\}$ satisfies $p_{d,\\rho d}=w_d\\ne0$ for all $d$. If on every cycle $C$ of $\\rho$ one has $\\prod_{d\\in C}w_d=(-1)^{|C|}$, then $P$ has a transversal over $\\{+1,-1\\}$.",
+      "title": "Signed-cycle transversal criterion for sandwich matrices over the sign group"
+    },
+    "zh": {
+      "contribution": "该条件迫使该置换无不动点,因为不动点处的权会等于一,而不等于负一。然后利用夹心矩阵中从每个指标到其在该置换下的像的非零元与规定的符号乘积,逐个圈写出截面。证明是初等的。",
+      "credit": "这是 Dong 的引理 4.4,由 Ma 与 Zhang 在笔记中重新证明。",
+      "motivation": "对奇指标的秩 2、秩 3 Brauer 因子,偶指标引理(c3)不适用。该判据把指标集上的带符号圈结构转化为截面。",
+      "statement": "设 $I$ 为非空有限集,$P:I\\times I\\to\\{0,+1,-1\\}$ 是群 $\\{\\pm1\\}$ 上的夹心矩阵,且对所有 $d$ 有 $p_{d,d}=1$(截面的定义同 c3)。设 $\\rho$ 为 $I$ 的置换,$w:I\\to\\{\\pm1\\}$ 满足对所有 $d$ 有 $p_{d,\\rho d}=w_d\\ne0$。若对 $\\rho$ 的每个圈 $C$ 都有 $\\prod_{d\\in C}w_d=(-1)^{|C|}$,则 $P$ 在 $\\{+1,-1\\}$ 上有截面。",
+      "title": "符号群上夹心矩阵的带符号圈截面判据"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-043425-F97A-SignedCycleTransversalCriterionForSandwichMatricesOverTheSignGr",
+  "review_scope": {
+    "boundary_cases": "Fixed points of $\\rho$ violate the condition ($w_d=p_{d,d}=1\\ne-1$), so $\\rho$ is necessarily fixed-point free; cycles of every length $\\ge2$ allowed.",
+    "correspondence": {
+      "conclusion": "$P$ has a transversal over $\\{+1,-1\\}$.",
+      "correspondence": "Entries in {0, ±1} are encoded as `Option ℤˣ` with diagonal `some 1`, and `P d (ρ d) = some (w d)` encodes p_{d,ρd} = w_d ≠ 0. For every d, the cycle condition takes the product over the ρ-cycle of d (`SameCycle d ·`), and this cycle includes d itself even when ρ fixes d. So the condition ∏ w = (-1)^{|C|} is imposed on every cycle, singleton cycles included, exactly as in the source. Fixed points are therefore excluded in both versions. The conclusion is a transversal over {±1}.",
+      "definitions": "Sandwich matrix and transversal as in c3, with group $\\{+1,-1\\}$. Cycle of $\\rho$: an orbit $C$ of the permutation $\\rho$ of $I$.",
+      "hypotheses": "Entries in $\\{0,\\pm1\\}$, diagonal 1, $p_{d,\\rho d}=w_d\\ne0$, cycle sign condition.",
+      "reviewer": "site-review-tsKg_HBPYuj_6zAgUpxbKycqxAEDyCSi1Dcn0s2D75o",
+      "scope": "Original curated target direct-42e8988fde7edadce890baa4 / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+      "source_statement": "Let $I$ be a nonempty finite set and $P:I\\times I\\to\\{0,+1,-1\\}$ a sandwich matrix with $p_{d,d}=1$ for all $d$, over the group $\\{\\pm1\\}$ (transversals defined as in c3). Suppose $\\rho$ is a permutation of $I$ and $w:I\\to\\{\\pm1\\}$ satisfies $p_{d,\\rho d}=w_d\\ne0$ for all $d$. If on every cycle $C$ of $\\rho$ one has $\\prod_{d\\in C}w_d=(-1)^{|C|}$, then $P$ has a transversal over $\\{+1,-1\\}$."
+    },
+    "dependencies": "Elementary; Dong, Lemma 4.4.",
+    "domains": "$I$ nonempty finite; $P:I\\times I\\to\\{0,+1,-1\\}$; $\\rho$ a permutation of $I$; $w:I\\to\\{\\pm1\\}$.",
+    "nonvacuity": "Lemma (signed half-diagram cycles, c8) provides $\\rho$ with 2-cycles of sign product $+1$ and one 3-cycle of sign product $-1$, satisfying the condition (note §4).",
+    "preparer": "site-publication-62af29791a77b8a58a0caf0308d27a432f0cdbbc",
+    "reviewer": "site-review-tsKg_HBPYuj_6zAgUpxbKycqxAEDyCSi1Dcn0s2D75o",
+    "source_sha256": "e97972bff53cacd821b33d46138c5b6138cbe0d29daec6cc2deb626ba80bcac7",
+    "target_digest": "2bbf7abd899c6a209588ff0bf3c3dd5732b08a34df131714652b067afb476739"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Haobo Ma",
+      "Wenlin Zhang"
+    ],
+    "locator": "Manuscript lines 90, 92, 94",
+    "path": "README.md",
+    "prior_credit": "This is Lemma 4.4 of Dong, reproved by Ma and Zhang in the note.",
+    "revision": "62af29791a77b8a58a0caf0308d27a432f0cdbbc",
+    "sha256": "e97972bff53cacd821b33d46138c5b6138cbe0d29daec6cc2deb626ba80bcac7"
+  },
+  "source_digest": "e97972bff53cacd821b33d46138c5b6138cbe0d29daec6cc2deb626ba80bcac7",
+  "sources": {
+    "README.md": {
+      "sha256": "e97972bff53cacd821b33d46138c5b6138cbe0d29daec6cc2deb626ba80bcac7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Transversal of a square sandwich matrix `P : I → I → G ∪ {0}` (`none` = `0`), note §2:\nbijections `α` (multiplier) and `θ` (product) of the nonzero triples `I × G × I` with\n`θ(i,g,d) = (i, g · p_{d,j} · h, e)` where `α(i,g,d) = (j,h,e)` and `p_{d,j} ≠ 0`. -/\ndef SandwichTransversal {I G : Type} [Mul G] (P : I → I → Option G) : Prop :=\n  ∃ α θ : (I × G × I) ≃ (I × G × I), ∀ x : I × G × I,\n    ∃ p : G, P x.2.2 (α x).1 = some p ∧ θ x = (x.1, x.2.1 * p * (α x).2.1, (α x).2.2)\n\nopen Classical in\n/-- Lemma (signed-cycle transversal; Dong, Lemma 4.4), note §2: `P` has entries in\n`{0, +1, -1}` (here `Option ℤˣ`), diagonal `1`; `ρ` permutes `I` with `p_{d,ρ d} = w_d ≠ 0`;\nif on every cycle `C` of `ρ`, `∏_{d ∈ C} w_d = (-1)^{|C|}`, then `P` has a transversal\nover `{+1,-1}`. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (I : Type) [Fintype I] [Nonempty I] (P : I → I → Option ℤˣ),\n    (∀ d, P d d = some 1) →\n    ∀ (ρ : Equiv.Perm I) (w : I → ℤˣ), (∀ d, P d (ρ d) = some (w d)) →\n      (∀ d : I, ∏ e ∈ Finset.univ.filter (fun e => ρ.SameCycle d e), w e =\n          (-1 : ℤˣ) ^ (Finset.univ.filter (fun e => ρ.SameCycle d e)).card) →\n      SandwichTransversal P\n",
+    "state": "preparing",
+    "target_digest": "2bbf7abd899c6a209588ff0bf3c3dd5732b08a34df131714652b067afb476739"
+  },
+  "target_id": "proposition"
+}
