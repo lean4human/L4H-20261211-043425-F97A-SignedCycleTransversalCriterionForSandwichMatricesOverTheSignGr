@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-043425-F97A-SignedCycleTransversalCriterionForSandwichMatricesOverTheSignGr",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Let $I$ be a nonempty finite set and $P:I\\times I\\to\\{0,+1,-1\\}$ a sandwich matrix with $p_{d,d}=1$ for all $d$, over the group $\\{\\pm1\\}$ (transversals defined as in c3). Suppose $\\rho$ is a permutation of $I$ and $w:I\\to\\{\\pm1\\}$ satisfies $p_{d,\\rho d}=w_d\\ne0$ for all $d$. If on every cycle $C$ of $\\rho$ one has $\\prod_{d\\in C}w_d=(-1)^{|C|}$, then $P$ has a transversal over $\\{+1,-1\\}$.",
+          "title": "Signed-cycle transversal criterion for sandwich matrices over the sign group",
+          "value": "For the odd-index rank-2 and rank-3 Brauer factors the even-index lemma (c3) does not apply. This criterion converts a signed cycle structure on the index set into a transversal.\n\nThe condition forces the permutation to be fixed-point free, since a fixed point would give a weight equal to one, which differs from minus one. One then writes down a transversal cycle by cycle, using the nonzero entries of the sandwich matrix from each index to its image under the permutation and the prescribed sign product. The proof is elementary."
+        },
+        "zh": {
+          "statement": "设 $I$ 为非空有限集,$P:I\\times I\\to\\{0,+1,-1\\}$ 是群 $\\{\\pm1\\}$ 上的夹心矩阵,且对所有 $d$ 有 $p_{d,d}=1$(截面的定义同 c3)。设 $\\rho$ 为 $I$ 的置换,$w:I\\to\\{\\pm1\\}$ 满足对所有 $d$ 有 $p_{d,\\rho d}=w_d\\ne0$。若对 $\\rho$ 的每个圈 $C$ 都有 $\\prod_{d\\in C}w_d=(-1)^{|C|}$,则 $P$ 在 $\\{+1,-1\\}$ 上有截面。",
+          "title": "符号群上夹心矩阵的带符号圈截面判据",
+          "value": "对奇指标的秩 2、秩 3 Brauer 因子,偶指标引理(c3)不适用。该判据把指标集上的带符号圈结构转化为截面。\n\n该条件迫使该置换无不动点,因为不动点处的权会等于一,而不等于负一。然后利用夹心矩阵中从每个指标到其在该置换下的像的非零元与规定的符号乘积,逐个圈写出截面。证明是初等的。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Haobo Ma",
+          "Wenlin Zhang"
+        ],
+        "locator": "Manuscript lines 90, 92, 94",
+        "path": "README.md",
+        "prior_credit": "This is Lemma 4.4 of Dong, reproved by Ma and Zhang in the note.",
+        "revision": "62af29791a77b8a58a0caf0308d27a432f0cdbbc",
+        "sha256": "e97972bff53cacd821b33d46138c5b6138cbe0d29daec6cc2deb626ba80bcac7"
+      },
+      "state": "preparing",
+      "target_digest": "2bbf7abd899c6a209588ff0bf3c3dd5732b08a34df131714652b067afb476739"
+    }
+  }
 }
